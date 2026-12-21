@@ -306,7 +306,7 @@ class Matcher:
                     hits.append((w, m))
             if hint == tid:
                 raw += 2.5
-            scores[tid] = 1 - math.exp(-raw / 5.0)
+            scores[tid] = 1 - math.exp(-raw / 3.5)
             seen, uniq = set(), []
             # keep acronyms as written (AI, NATO, ΕΝΦΙΑ), lower-case everything else
             hits = [(w, word if word.replace(" ", "").isupper() else word.lower()) for w, word in hits]
@@ -403,8 +403,13 @@ def llm_enrich(items, config, cache):
             "if only a headline is given, rephrase it carefully without inventing details.\n"
             "- why: one sentence (max 25 words) addressed to the reader as 'you', saying specifically why it could matter "
             "to them given their research or interests. Be concrete, not flattering.\n"
+            "- significance: 0-10, how genuinely new, surprising or consequential this is for THIS reader "
+            "(10 = a field-changing discovery, a first-ever result, a law that directly affects them; 5 = solid but expected news; "
+            "0-2 = routine, filler, celebrity, sport, crime).\n"
+            "- flag: if significance >= 7, ONE short label such as Breakthrough, A first, Discovery, Surprising, New method, "
+            "Landmark, Big shift; otherwise empty.\n"
             f"{lang_rule}\n"
-            'Reply with JSON only: {"items": [{"id": "...", "summary": "...", "why": "..."}]}\n\n' + listing)
+            'Reply with JSON only: {"items": [{"id": "...", "summary": "...", "why": "...", "significance": 0, "flag": ""}]}\n\n' + listing)
         body = json.dumps({
             "model": llm.get("model", "llama-3.3-70b-versatile"),
             "messages": [{"role": "user", "content": prompt}],
@@ -419,7 +424,12 @@ def llm_enrich(items, config, cache):
             content = data["choices"][0]["message"]["content"]
             for row in json.loads(content).get("items", []):
                 if row.get("id") and row.get("summary"):
-                    cache[row["id"]] = {"summary": row["summary"].strip(), "why": (row.get("why") or "").strip()}
+                    try:
+                        sig = max(0.0, min(10.0, float(row.get("significance", 0))))
+                    except (TypeError, ValueError):
+                        sig = None
+                    cache[row["id"]] = {"summary": row["summary"].strip(), "why": (row.get("why") or "").strip(),
+                                        "significance": sig, "flag": (row.get("flag") or "").strip()[:24]}
         except Exception as e:
             log(f"  ! LLM batch failed: {e}")
             break
@@ -464,6 +474,13 @@ def main():
     topics = config["topics"]
     tmeta = {t["id"]: t for t in topics}
     matcher = Matcher(topics)
+    ngroups = [{"id": f"n{i}", "weight": 1, "keywords": g["keywords"]} for i, g in enumerate(config.get("notability", []))]
+    notable_flags = {f"n{i}": g["flag"] for i, g in enumerate(config.get("notability", []))}
+    notable = Matcher(ngroups)
+    rgroups = [{"id": f"r{i}", "weight": 1, "keywords": g["keywords"]} for i, g in enumerate(config.get("routine", []))]
+    routine_factor = {f"r{i}": g["factor"] for i, g in enumerate(config.get("routine", []))}
+    routine = Matcher(rgroups)
+    top_sources = set(config.get("top_sources", []))
 
     for a in fresh:
         a["summary"] = short_summary(a["summary_raw"])
@@ -475,6 +492,18 @@ def main():
         a["topics"] = [k for w, k in weighted if w >= 0.35][:3] or [best[1]]
         a["terms"] = terms[best[1]]
         a["interest"] = min(1.0, best[0] + 0.25 * second[0])
+        # how new / surprising / important does the story sound?
+        nscores, nterms = notable.classify(a["title"], a["summary_raw"], None)
+        a["novelty"] = min(1.0, sum(nscores.values()))
+        top_flag = max(nscores, key=nscores.get)
+        a["flag"] = notable_flags[top_flag] if nscores[top_flag] >= 0.35 else None
+        a["notable_terms"] = nterms[top_flag] if a["flag"] else []
+        # routine filler (live blogs, celebrities, sport, local crime) — judged on the headline only
+        rscores, _ = routine.classify(a["title"], "", None)
+        factor = min([routine_factor[k] for k, v in rscores.items() if v > 0] or [1.0])
+        if re.search(r"[–—-]\s*live\s*$", a["title"], re.I):
+            factor = min(factor, 0.72)
+        a["routine"] = factor
 
     groups = cluster(fresh)
     log(f"{len(fresh)} articles -> {len(groups)} stories after grouping duplicates")
@@ -496,10 +525,16 @@ def main():
             rep["image"] = next((a["image"] for a in g if a["image"]), None)
         if not rep["summary"]:
             rep["summary"] = next((a["summary"] for a in g if a["summary"]), "")
-        best_interest = max(a["interest"] for a in g)
-        coverage = min(1.0, (len(sources) - 1) / 3)
-        rel = 100 * (0.78 * best_interest + 0.12 * rep["quality"] + 0.10 * coverage)
-        rep["relevance"] = int(round(max(1, min(99, rel))))
+        rep["interest"] = max(a["interest"] for a in g)
+        rep["novelty"] = max(a["novelty"] for a in g)
+        best_n = max(g, key=lambda a: a["novelty"])
+        rep["flag"], rep["notable_terms"] = best_n["flag"], best_n["notable_terms"]
+        rep["routine"] = min(a["routine"] for a in g)
+        rep["n_sources"] = len(sources)
+        rep["top_source"] = any(s in top_sources for s in sources)
+        if rep["n_sources"] >= 4 and not rep["flag"]:
+            rep["flag"] = "Widely reported"
+        rep["relevance"] = score(rep)
         if rep["relevance"] < config.get("min_relevance", 38):
             continue
         rep["also"] = also
@@ -519,6 +554,11 @@ def main():
 
     for a in out:
         ai = state["llm"].get(a["id"])
+        if ai and ai.get("significance") is not None:
+            # blend the AI's judgement of importance with the keyword signal
+            a["novelty"] = 0.4 * a["novelty"] + 0.6 * ai["significance"] / 10
+            a["flag"] = ai.get("flag") or (a["flag"] if ai["significance"] >= 6 else None)
+            a["relevance"] = score(a)
         if ai:
             a["summary"] = ai["summary"]
             a["why"] = ai["why"] or template_why(a, tmeta)
@@ -526,12 +566,13 @@ def main():
         else:
             a["why"] = template_why(a, tmeta)
             a["ai"] = False
-        for k in ("summary_raw", "hint", "via_google", "interest"):
+        for k in ("summary_raw", "hint", "via_google", "interest", "novelty", "routine", "n_sources", "top_source", "notable_terms", "topic_scores"):
             a.pop(k, None)
 
     data = {
         "generated_at": NOW.isoformat(),
         "edition": config["edition"],
+        "front_page": config.get("front_page", {}),
         "topics": [{"id": t["id"], "label": t["label"], "label_gr": t.get("label_gr", ""), "short": t.get("short", t["label"]), "weight": t["weight"]} for t in topics],
         "articles": out,
     }
@@ -548,6 +589,19 @@ def main():
     log(f"Wrote {len(out)} stories to {os.path.relpath(OUT_PATH, ROOT)}")
 
 
+def score(a):
+    """
+    Personal relevance, 0-99.
+      interest  how strongly it hits his topics (0-1, already weighted by how much he cares)
+      notable   how new / surprising / important it is: notable wording, top journal, wide coverage
+    95+ needs both: a core interest AND genuinely notable news. Routine filler is pushed down.
+    """
+    coverage = min(1.0, (a["n_sources"] - 1) / 3)
+    notable = min(1.0, 0.75 * a["novelty"] + 0.2 * (1.0 if a["top_source"] else 0.0) + 0.2 * coverage)
+    raw = (a["interest"] ** 0.8) * (0.80 + 0.26 * notable) * (0.93 + 0.07 * a["quality"])
+    return int(round(max(1, min(99, 100 * raw * a["routine"]))))
+
+
 def template_why(a, tmeta):
     t = tmeta[a["topic"]]
     terms = [x for x in a.get("terms", []) if len(x) > 1][:3]
@@ -557,6 +611,9 @@ def template_why(a, tmeta):
     else:
         parts.append(f"From your {t['label']} reading list.")
     n = len(a.get("also", [])) + 1
+    nt = [x for x in a.get("notable_terms", []) if len(x) > 2][:2]
+    if a.get("flag") and nt:
+        parts.append(f"Stands out: described as " + " and ".join(f"“{x}”" for x in nt) + ".")
     if n >= 3:
         parts.append(f"Widely reported: {n} outlets are covering it.")
     elif a["quality"] >= 0.98:

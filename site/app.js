@@ -228,7 +228,7 @@ function card(a, size, opts = {}) {
   <article class="story ${S.read[a.id] ? "read" : ""} ${showImg ? "" : "noimg"}" data-id="${esc(a.id)}">
     ${showImg ? `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-open tabindex="-1"><img class="photo" src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>` : ""}
     <div class="body">
-      <div class="kicker">${esc(t ? t.label : "")}${isNew(a) ? '<span class="new">New</span>' : ""}${a.lang === "el" ? '<span class="lang" title="Greek-language source">ΕΛ</span>' : ""}</div>
+      <div class="kicker">${esc(t ? t.label : "")}${a.flag ? `<span class="flag">★ ${esc(a.flag)}</span>` : ""}${isNew(a) ? '<span class="new">New</span>' : ""}${a.lang === "el" ? '<span class="lang" title="Greek-language source">ΕΛ</span>' : ""}</div>
       <h3 class="headline"><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-open>${esc(a.title)}</a></h3>
       ${showSummary ? `<p class="summary">${esc(a.summary)}</p>` : ""}
       ${a.why ? `<p class="why"><b>Why for you</b>${esc(a.why)}</p>` : ""}
@@ -305,39 +305,54 @@ function renderNav() {
     btn("interests", "Your Interests");
 }
 
-function renderFront() {
-  const all = ranked();
-  if (!all.length) return '<div class="empty">No stories yet — the first edition is still being prepared.</div>';
-  const used = new Set();
-  const top = all.slice(0, 8);
-  const lead = top.find((a) => a.image) || top[0];
-  used.add(lead.id);
-  const rail = diversify(all, 3, used);
-  const forYou = diversify(all, 12, used);
-
-  let html = `
-    <section class="front">
-      <div class="lead">${card(lead, "lead", { image: true })}</div>
-      <aside class="rail">${rail.map((a) => card(a, "rail")).join("")}</aside>
-    </section>
-    <div class="section-head"><h2>Chosen for you <small>ranked by your interests and what's new</small></h2></div>
-    <section class="cols">
-      ${[0, 1, 2].map((c) => `<div class="col">${forYou.filter((_, i) => i % 3 === c).map((a) => card(a, "col")).join("")}</div>`).join("")}
-    </section>`;
-
-  for (const t of topicOrder()) {
-    const items = all.filter((a) => (a.topics || []).includes(t.id) && !used.has(a.id)).slice(0, 4);
-    if (!items.length) continue;
-    items.forEach((a) => used.add(a.id));
-    html += `
-      <div class="section-head">
-        <h2>${esc(t.label)}${t.label_gr ? ` <small lang="el">${esc(t.label_gr)}</small>` : ""}</h2>
-        <button class="more" data-nav="${esc(t.id)}">All ${esc(t.label)} →</button>
-      </div>
-      <section class="grid4">${items.map((a, i) => card(a, "grid", { image: i === 0 })).join("")}</section>`;
-  }
-  return html;
+/** The front page: only must-reads (95%+ match for him), at most 10. */
+function frontPageStories() {
+  const fp = (DATA && DATA.front_page) || {};
+  const max = fp.max_stories || 10;
+  const min = (fp.min_match || 95) / 100;
+  const maxAge = fp.max_age_hours || 168;
+  const hideRead = (fp.hide_read_after_hours || 12) * 3.6e6;
+  const pool = ranked().filter((a) =>
+    personalMatch(a) >= min - 0.0049 &&             // shown rounded, so 94.6% displays as 95%
+    hoursAgo(a.published) <= maxAge &&
+    !(S.read[a.id] && Date.now() - S.read[a.id] > hideRead));
+  return diversify(pool, max, new Set());
 }
+
+function renderFront() {
+  const picks = frontPageStories();
+  const fp = (DATA && DATA.front_page) || {};
+  const min = fp.min_match || 95;
+  const sections = topicOrder().map((t) => `<button class="btn ghost" data-nav="${esc(t.id)}">${esc(t.short || t.label)}</button>`).join("");
+  if (!picks.length) {
+    return `<div class="empty">Nothing has reached ${min}% for you yet in this edition.<br>New stories arrive every two hours — meanwhile, browse a section:</div>
+      <div class="btn-row" style="justify-content:center">${sections}</div>`;
+  }
+  const leadIdx = Math.max(0, picks.slice(0, 3).findIndex((a) => a.image));
+  const [lead] = picks.splice(leadIdx, 1);
+  const rail = picks.slice(0, 3);
+  const rest = picks.slice(3);
+  const total = rest.length + rail.length + 1;
+  return `
+    <p class="edition-note">Today's must-reads: <b>${total}</b> ${total === 1 ? "story" : "stories"} scoring ${min}% or higher for you</p>
+    <section class="front ${rail.length ? "" : "solo"}">
+      <div class="lead">${card(lead, "lead", { image: true })}</div>
+      ${rail.length ? `<aside class="rail">${rail.map((a) => card(a, "rail")).join("")}</aside>` : ""}
+    </section>
+    ${rest.length ? `
+      <div class="section-head"><h2>Also essential today</h2></div>
+      <section class="cols">
+        ${[0, 1, 2].map((c) => `<div class="col">${rest.filter((_, i) => i % 3 === c).map((a) => card(a, "col", { image: i0(a, rest) })).join("")}</div>`).join("")}
+      </section>` : ""}
+    <div class="edition-end">
+      <div class="rule double"></div>
+      <p>That's the front page. Everything else is ranked inside each section.</p>
+      <div class="btn-row" style="justify-content:center">${sections}</div>
+    </div>`;
+}
+
+/** in the lower columns, only the first story of each column gets a photo */
+function i0(a, rest) { return rest.indexOf(a) < 3; }
 
 function renderTopic(id) {
   const t = TOPICS[id];

@@ -146,6 +146,29 @@
     }
   ],
 
+  "front_page": { "max_stories": 10, "min_match": 95, "max_age_hours": 168, "hide_read_after_hours": 12 },
+
+  "top_sources": ["Nature", "Nature Genetics", "Nature Biotechnology", "Nature Reviews Genetics", "Science", "Quanta Magazine", "The Economist", "Foreign Policy", "STAT", "MIT Technology Review"],
+
+  "notability": [
+    { "flag": "Breakthrough", "keywords": { "breakthrough*": 3, "revolution*": 2.5, "revolutionis*": 3, "revolutioniz*": 3, "game changer": 3, "game changing": 3, "paradigm": 2.5, "transformative": 2.5, "could transform": 2.5, "επαναστατικ*": 3, "επανασταση": 2, "πρωτοποριακ*": 3 } },
+    { "flag": "A first", "keywords": { "first time": 3, "first ever": 3, "world s first": 3, "first of its kind": 3, "unprecedented": 3, "never before": 3, "πρωτη φορα": 3, "πρωτοφαν*": 3 } },
+    { "flag": "Discovery", "keywords": { "discover*": 2.5, "uncover*": 2.2, "new class": 2.5, "new type": 2.2, "new species": 2, "hidden": 1.2, "ανακαλυ*": 2.5 } },
+    { "flag": "Surprising", "keywords": { "surpris*": 2.5, "unexpected*": 2.5, "bizarre": 2.5, "weird": 2, "strange": 1.8, "remarkable": 2, "stunning": 2.2, "radical*": 2, "mysterious": 2, "astonish*": 2.5, "counterintuitive": 3, "overturn*": 2.5, "rethink*": 2.2, "rewrite*": 2.2, "upend*": 2.2, "mystery": 1.8, "puzzl*": 1.5, "long standing": 2, "decades old": 2, "solves": 2.2, "solved": 2.2, "απροσδοκητ*": 2.5, "εκπληκτικ*": 2, "ανατρεπ*": 2, "μυστηρι*": 1.5 } },
+    { "flag": "New method", "keywords": { "new method": 3, "new technique": 3, "new tool": 2.5, "new approach": 2.5, "new model": 2.2, "new algorithm": 2.5, "atlas": 2.2, "open source": 1.8, "foundation model*": 2.2, "benchmark": 1.8, "νεα μεθοδο*": 3 } },
+    { "flag": "Landmark", "keywords": { "landmark": 3, "historic*": 2.2, "milestone": 2.2, "turning point": 2.5, "nobel": 2.5, "ruling": 2, "court rules": 2.5, "supreme court": 2, "approved": 1.8, "approval": 1.8, "signed into law": 3, "passes": 1.5, "ιστορικ*": 2, "οροσημο": 2.5, "ψηφιστηκε": 2.5, "ψηφισε": 1.8, "νεοσ νομοσ": 2.5, "νεο νομοσχεδιο": 2, "στε": 2.5, "αλλαζουν": 2, "αλλαγεσ": 1.5 } },
+    { "flag": "Major shift", "keywords": { "escalat*": 2.2, "coup": 3, "ousted": 2.5, "resigns": 2.5, "resignation": 2.2, "snap election": 2.5, "pact": 2.2, "peace deal": 3, "peace talks": 2.2, "accord": 2, "agreement": 1.5, "rift": 2, "standoff": 2, "u turn": 2, "pivot": 1.8, "first strike": 2.5, "annex*": 2.5, "blockade": 2.5, "sanctions on": 1.8, "κλιμακω*": 2.2, "πραξικοπ*": 3, "παραιτ*": 2.2, "συμφωνι*": 1.5, "προωρεσ εκλογεσ": 2.5, "αποκλιμακω*": 2 } },
+    { "flag": "Big shift", "keywords": { "record": 1.8, "all time high": 2.5, "biggest": 1.5, "surge*": 1.5, "plunge*": 1.8, "collapse*": 1.8, "ρεκορ": 1.8, "εκτοξευ*": 1.8, "κατρακυλ*": 1.8 } }
+  ],
+
+  "routine": [
+    { "factor": 0.72, "keywords": { "live updates": 1, "live blog": 1, "as it happened": 1, "briefing": 1, "newsletter": 1, "podcast": 1, "in pictures": 1, "opinion": 1, "how to": 1, "tips": 1, "what we know": 1, "what to know": 1, "πωσ να": 1 } },
+    { "factor": 0.3, "keywords": { "author correction": 1, "publisher correction": 1, "retraction note": 1, "correction": 1, "erratum": 1, "guardian view": 1, "letters": 1 } },
+    { "factor": 0.4, "keywords": { "quiz": 1, "crossword": 1, "horoscope*": 1, "recipe*": 1, "ζωδι*": 1, "συνταγ*": 1, "celebrity": 1, "celebrities": 1, "actor": 1, "actress": 1, "singer": 1, "showbiz": 1, "royal*": 1, "fashion": 1, "τραγουδιστ*": 1, "ηθοποι*": 1, "μοδα": 1, "ριαλιτι": 1, "survivor": 1, "παρουσιαστρι*": 1, "lifestyle": 1 } },
+    { "factor": 0.4, "keywords": { "football": 1, "soccer": 1, "premier league": 1, "champions league": 1, "nba": 1, "tennis": 1, "ποδοσφαιρ*": 1, "μπασκετ": 1, "ολυμπιακ*": 1, "παναθηναικ*": 1, "παοκ": 1, "αεκ": 1, "superleague": 1, "euroleague": 1, "γκολ": 1, "διαιτητ*": 1, "πρωταθλημα*": 1 } },
+    { "factor": 0.6, "keywords": { "murder*": 1, "stabbing": 1, "car crash": 1, "δολοφον*": 1, "συνεληφθ*": 1, "συλληψ*": 1, "ληστει*": 1, "τροχαι*": 1, "μαχαιρω*": 1, "κλοπ*": 1, "ξυλοδαρμ*": 1, "καιροσ": 1, "μετεωρολογ*": 1, "black friday": 1, "gift ideas": 1 } }
+  ],
+
   "feeds": [
     {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "quality": 0.9, "hint": "world", "lang": "en"},
     {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "quality": 0.9, "hint": "science", "lang": "en"},

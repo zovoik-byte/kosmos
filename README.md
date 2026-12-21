@@ -106,14 +106,23 @@ Everything is in **`config.json`**:
 Dad can also steer it himself under **Your Interests** with the sliders.
 
 ## How the scoring works
-1. **Topic match**: keywords found in the headline count double, keywords in the summary count once,
-   and the feed's own section (e.g. Nature Genetics → Genomics) gives a head start.
-2. **Relevance (0–100)**: 78% how strongly it matches his most important topic, 12% the outlet's quality,
-   10% how many outlets are covering it.
-3. **Duplicates**: headlines that share most of their important words within 4 days are merged into one
+1. **Interest**: how strongly the story hits his topics. Keywords in the headline count double, the feed's
+   own section (e.g. Nature Genetics → Genomics) gives a head start, and each topic has a weight.
+2. **Notability**: whether it is genuinely new, surprising or important. Wording like breakthrough, first-ever,
+   discovered, unexpected, landmark ruling, new method or escalation (English and Greek) counts, along with
+   top journals (Nature, Science…) and how many outlets cover it. With a Groq key, the AI also rates
+   significance from 0 to 10.
+3. **Routine filler is pushed down**: live blogs, briefings, opinion pieces, journal corrections, celebrities,
+   sport, local crime, weather.
+4. **Relevance (0–99)**: a strong interest with routine news scores about 80–88. A strong interest that is also
+   notable reaches 95+.
+5. **Front page**: at most **10** stories, and only those at **95% or higher** for him (after his likes and
+   dislikes are applied), from the past week. Stories he opened disappear from it after 12 hours. Change
+   these rules in `config.json → front_page`. Everything else is ranked inside each section.
+6. **Duplicates**: headlines that share most of their important words within 4 days are merged into one
    story with "Also reported by…".
-4. **On his screen** the order is 68% personal match and 32% freshness. Every 👍, 👎, bookmark and opened
-   article nudges the topics, outlets and subjects involved up or down. 👎 also hides the story.
+7. **Learning**: every 👍, 👎, bookmark and opened article nudges the topics, outlets and subjects involved
+   up or down. 👎 also hides the story.
 
 ## Run it on your own computer
 ```bash

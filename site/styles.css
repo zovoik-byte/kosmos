@@ -110,6 +110,7 @@ main { padding-top: 26px; padding-bottom: 40px; min-height: 60vh; }
   display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
 }
 .kicker .new { background: var(--accent); color: var(--paper); padding: 2px 5px; border-radius: 2px; letter-spacing: .08em; }
+.kicker .flag { color: var(--save); letter-spacing: .08em; }
 .kicker .lang { color: var(--muted); border: 1px solid var(--hair); padding: 1px 4px; border-radius: 2px; }
 .headline { font-family: var(--display); font-weight: 700; line-height: 1.12; margin: 6px 0 8px; letter-spacing: -.005em; }
 .headline a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -145,6 +146,13 @@ main { padding-top: 26px; padding-bottom: 40px; min-height: 60vh; }
 .story.read .headline::after { content: " ✓"; font: 500 12px var(--sans); color: var(--muted); vertical-align: middle; }
 .story img.photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--paper-2); margin-bottom: 10px; filter: saturate(.92); }
 .story.gone { opacity: .35; pointer-events: none; transition: opacity .3s; }
+
+.edition-note { text-align: center; font: italic 400 15px/1.4 var(--serif); color: var(--ink-2); margin: -6px 0 22px; }
+.edition-note b { font-style: normal; color: var(--accent); }
+.front.solo { grid-template-columns: 1fr; max-width: 820px; margin: 0 auto; }
+.edition-end { margin-top: 48px; text-align: center; }
+.edition-end p { font: italic 400 16px/1.4 var(--serif); color: var(--ink-2); margin: 0 0 12px; }
+.edition-end .btn { font-size: 12px; padding: 8px 12px; }
 
 /* ---------- section headers ---------- */
 .section-head {
