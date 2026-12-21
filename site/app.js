@@ -231,7 +231,7 @@ function card(a, size, opts = {}) {
       <div class="kicker">${esc(t ? t.label : "")}${a.flag ? `<span class="flag">★ ${esc(a.flag)}</span>` : ""}${isNew(a) ? '<span class="new">New</span>' : ""}${a.lang === "el" ? '<span class="lang" title="Greek-language source">ΕΛ</span>' : ""}</div>
       <h3 class="headline"><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener" data-open>${esc(a.title)}</a></h3>
       ${showSummary ? `<p class="summary">${esc(a.summary)}</p>` : ""}
-      ${a.why ? `<p class="why"><b>Why for you</b>${esc(a.why)}</p>` : ""}
+      ${a.why ? `<p class="why">${esc(a.why)}</p>` : ""}
       <div class="meta">
         <span class="source">${esc(a.source)}</span>
         <span>${ago(a.published)}</span>
