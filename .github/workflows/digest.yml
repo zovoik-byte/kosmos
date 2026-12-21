@@ -1,0 +1,27 @@
+# Sends a short morning email with the day's best stories (optional).
+# Needs repository secrets SMTP_USER, SMTP_PASSWORD, DIGEST_TO and variable SITE_URL — see README.
+name: Morning email
+
+on:
+  schedule:
+    - cron: "30 13 * * *"     # 13:30 UTC = 6:30 in Alberta (winter). Change to suit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send digest
+        run: python pipeline/digest.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}

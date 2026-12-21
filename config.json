@@ -1,0 +1,213 @@
+{
+  "edition": {
+    "name": "ΚΟΣΜΟΣ",
+    "subtitle": "A personal edition — science, world, Greece",
+    "dedication": "Made with love, for Dad"
+  },
+  "max_age_days": 7,
+  "max_articles": 450,
+  "items_per_feed": 40,
+  "summary_language": "same",
+  "llm": {
+    "enabled": true,
+    "provider": "groq",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "model": "llama-3.3-70b-versatile",
+    "max_articles_per_run": 30
+  },
+  "reader_profile": "A professor and scientific researcher in bioinformatics, genomics, RNA biology, medicine and artificial intelligence. Greek, follows Greek news closely, follows property matters on the island of Andros (Cyclades) and cares about Greek real-estate law, the land registry (Ktimatologio), building rules and investment. Strong interest in international politics and geopolitics, AI and emerging technology, and economics and business.",
+
+  "topics": [
+    {
+      "id": "genomics",
+      "label": "Genomics & RNA",
+      "short": "Genomics & RNA",
+      "label_gr": "Γονιδίωμα & RNA",
+      "weight": 1.0,
+      "keywords": {
+        "rna": 2.5, "mrna": 2.5, "lncrna": 4, "long non coding": 4, "non coding rna": 4, "noncoding": 3,
+        "microrna": 3, "mirna": 3, "small rna": 3, "sirna": 3, "rna seq": 3.5, "single cell": 3,
+        "transcriptom*": 3.5, "genom*": 3, "gene expression": 3, "gene regulation": 3, "gene editing": 3,
+        "crispr": 3, "base editing": 3, "prime editing": 3, "epigenet*": 3, "chromatin": 3, "histone*": 2.5,
+        "methylation": 2.5, "dna": 1.5, "sequencing": 2.5, "nanopore": 3.5, "long read": 3, "bioinformatic*": 4,
+        "computational biology": 4, "splicing": 3, "ribosom*": 2.5, "rna polymerase": 3.5, "transcription factor*": 3,
+        "alphafold": 3, "protein structure": 2.5, "gene therapy": 2.5, "antisense": 3, "rna therapeutic*": 3.5,
+        "mutation*": 1.5, "genetic*": 2, "gene": 1.5, "genes": 1.5, "biomarker*": 2.5, "multi omics": 3, "omics": 2.5,
+        "proteom*": 2.5, "metagenom*": 3, "precision medicine": 3, "cancer genom*": 3, "variant*": 1.2,
+        "γονιδ*": 3, "γονιδιωμα*": 3.5, "γενετικ*": 2.5
+      }
+    },
+    {
+      "id": "science",
+      "label": "Science & Medicine",
+      "short": "Science",
+      "label_gr": "Επιστήμη & Ιατρική",
+      "weight": 0.85,
+      "keywords": {
+        "medicine": 2, "medical": 2, "clinical trial*": 3, "patients": 1.5, "disease*": 1.8, "cancer*": 2.2,
+        "tumor*": 2.2, "tumour*": 2.2, "alzheimer*": 2.2, "dementia": 2, "vaccine*": 2, "virus*": 1.8, "viral": 1.2,
+        "antibiotic*": 2, "antimicrobial": 2, "immun*": 1.8, "cells": 1.5, "stem cell*": 2.5, "drug*": 1.2,
+        "fda": 1.8, "brain": 1.5, "neuro*": 1.8, "researchers": 1, "scientists": 1.2, "study": 0.6,
+        "biology": 2, "molecular": 2.5, "protein*": 1.8, "microbiome": 2.5, "obesity": 1.5, "diabetes": 1.8,
+        "heart": 1, "pandemic": 1.8, "epidemiolog*": 2, "nobel": 2.5, "lancet": 2, "physics": 1.2,
+        "laboratory": 1.2, "biotech*": 2.2, "pharma*": 1.8, "therapy": 1.5, "diagnos*": 1.5, "health": 1,
+        "υγει*": 1.3, "ιατρ*": 1.8, "ασθεν*": 1.5, "καρκιν*": 2.2, "εμβολ*": 1.8, "επιστημ*": 1.5,
+        "ερευν*": 1.3, "νοσοκομει*": 1.2, "ιος": 1.5
+      }
+    },
+    {
+      "id": "ai",
+      "label": "AI & Technology",
+      "short": "AI & Tech",
+      "label_gr": "Τεχνητή Νοημοσύνη",
+      "weight": 0.97,
+      "keywords": {
+        "artificial intelligence": 3.5, "ai": 3, "machine learning": 3.5, "deep learning": 3.5,
+        "neural network*": 3, "large language model*": 3.5, "language model*": 3, "llm": 3, "llms": 3,
+        "chatgpt": 3, "openai": 3, "anthropic": 3, "claude": 1.5, "gemini": 1.5, "deepmind": 3.5,
+        "nvidia": 2.2, "chip": 1.5, "chips": 1.5, "chipmaker*": 2, "semiconductor*": 2.2, "quantum comput*": 3,
+        "quantum": 1.5, "robot*": 2, "autonomous": 1.2, "algorithm*": 1.5, "data centre*": 2, "data center*": 2,
+        "generative": 2.5, "foundation model*": 3, "agi": 3, "superintelligence": 3, "ai act": 3.5,
+        "chatbot*": 2.5, "tech": 1, "technology": 1.2, "cyber*": 1.5, "startup*": 1.2, "silicon valley": 2,
+        "τεχνητη νοημοσυνη": 4, "τν": 1.5, "ψηφιακ*": 1.2, "τεχνολογ*": 1.5, "αλγοριθμ*": 2
+      }
+    },
+    {
+      "id": "world",
+      "label": "World & Geopolitics",
+      "short": "World",
+      "label_gr": "Κόσμος & Γεωπολιτική",
+      "weight": 1.0,
+      "keywords": {
+        "geopolit*": 4, "diploma*": 2.5, "nato": 3, "united nations": 2.5, "security council": 3,
+        "sanction*": 2.5, "war": 2, "ceasefire": 3, "invasion": 2.5, "ukraine": 2.5, "ukrainian": 2.2,
+        "russia": 2.5, "russian": 2, "putin": 2.5, "kremlin": 2.5, "zelensky*": 2.5, "china": 2.2, "chinese": 1.8,
+        "beijing": 2.2, "xi": 1.5, "taiwan": 2.5, "israel*": 2.2, "gaza": 2.2, "iran*": 2.2, "middle east": 2.5,
+        "turkey": 2.5, "turkish": 2.2, "turkiye": 2.5, "erdogan": 2.5, "eu": 1.5, "european union": 2.5,
+        "brussels": 1.5, "european commission": 2.5, "election*": 1.8, "president": 1, "prime minister": 1.2,
+        "trump": 1.8, "white house": 1.8, "summit": 2, "foreign minister": 2.5, "foreign policy": 3,
+        "treaty": 2.2, "military": 1.8, "missile*": 1.8, "nuclear": 1.5, "troops": 1.8, "refugee*": 1.5,
+        "migration": 1.5, "migrants": 1.5, "cyprus": 2.5, "balkans": 2.5, "libya": 2, "egypt": 1.5,
+        "india": 1.2, "g7": 2.5, "g20": 2.5,
+        "γεωπολιτ*": 4, "νατο": 3, "τουρκ*": 2.5, "ουκραν*": 2.5, "ρωσ*": 2.5, "πουτιν": 2.5, "κινα": 2.2,
+        "εκλογ*": 1.8, "διπλωματ*": 2.5, "ευρωπαικη ενωση": 2.5, "πολεμ*": 2, "κυπρ*": 2.5, "ισραηλ": 2.2,
+        "ιραν": 2.2, "τραμπ": 1.8, "λιβυ*": 2, "ερντογαν": 2.5
+      }
+    },
+    {
+      "id": "greece",
+      "label": "Greece",
+      "short": "Greece",
+      "label_gr": "Ελλάδα",
+      "weight": 0.85,
+      "keywords": {
+        "greece": 3.5, "greek": 3, "greeks": 3, "athens": 3, "mitsotakis": 3.5, "thessaloniki": 3,
+        "crete": 2.5, "aegean": 3, "cyclades": 3.5, "piraeus": 2.5, "hellenic": 3, "acropolis": 2.5,
+        "ελλαδ*": 2, "ελληνικ*": 2, "ελληνες": 2, "αθηνα*": 1.5, "μητσοτακ*": 2.5, "κυβερνησ*": 1.5,
+        "βουλη*": 1.5, "υπουργ*": 1.2, "αιγαι*": 2.5, "κρητ*": 2, "θεσσαλονικ*": 2
+      }
+    },
+    {
+      "id": "andros",
+      "label": "Andros, Property & Law",
+      "short": "Andros & Property",
+      "label_gr": "Άνδρος, Ακίνητα & Νομοθεσία",
+      "weight": 0.95,
+      "keywords": {
+        "andros": 6, "ανδρος": 6, "ανδρου": 6, "ανδρο": 5, "κυκλαδ*": 3, "cyclades": 3,
+        "real estate": 3.5, "property": 2.2, "properties": 2.2, "housing": 1.8, "house prices": 3,
+        "short term rental*": 3.5, "airbnb": 3.5, "golden visa": 4, "mortgage*": 2.2, "property tax": 3.5,
+        "enfia": 4, "land registry": 4, "cadastre": 4, "building permit*": 3.5, "zoning": 3, "planning law": 3.5,
+        "construction": 1.2, "investors": 1.5, "investment*": 1.5, "legislation": 0.8, "new law": 1,
+        "ακινητ*": 3.5, "κτηματολογ*": 4.5, "ενφια": 4, "οικοπεδ*": 3.5, "αυθαιρετ*": 4, "πολεοδομ*": 3.5,
+        "δομησ*": 3, "εκτος σχεδιου": 4.5, "ενοικι*": 2.2, "βραχυχρονι*": 3, "μισθωσ*": 2.2, "αγοραπωλησ*": 3.5,
+        "συμβολαιογραφ*": 3.5, "μεταβιβασ*": 2.5, "νομοσχεδι*": 0.8, "αιγιαλ*": 4, "δασικ*": 3,
+        "δασικοι χαρτες": 4.5, "ιδιοκτησ*": 3, "ιδιοκτητ*": 3, "τοπογραφ*": 3.5, "οικοδομικ*": 3,
+        "κατοικι*": 1.8, "επενδυσ*": 1.8, "επενδυτ*": 1.8, "χρυση βιζα": 4, "τεχνικο επιμελητηριο": 3
+      }
+    },
+    {
+      "id": "economy",
+      "label": "Economy & Business",
+      "short": "Economy",
+      "label_gr": "Οικονομία & Επιχειρήσεις",
+      "weight": 0.75,
+      "keywords": {
+        "economy": 2.5, "economic*": 2.2, "economist*": 1.5, "inflation": 3, "interest rate*": 3,
+        "central bank*": 3, "ecb": 3, "federal reserve": 3, "fed": 1.5, "gdp": 3, "recession": 3,
+        "markets": 1.8, "stock market*": 2.5, "stocks": 1.8, "shares": 1.2, "bond*": 1.5, "tariff*": 2.5,
+        "trade": 1.5, "budget": 1.8, "debt": 1.8, "eurozone": 3, "imf": 3, "growth": 1, "unemployment": 2.5,
+        "jobs": 1.2, "business": 1.2, "companies": 1, "profit*": 1.5, "earnings": 1.8, "oil price*": 2.5,
+        "energy price*": 2.5, "banks": 1.5, "banking": 1.8, "wages": 2, "investors": 1.5,
+        "οικονομ*": 2.5, "πληθωρισμ*": 3, "επιτοκι*": 3, "εκτ": 2.5, "αεπ": 3, "τραπεζ*": 1.8,
+        "χρηματιστηρι*": 2.5, "επιχειρησ*": 1.5, "επιχειρηματ*": 1.5, "δασμ*": 2.5, "μισθ*": 1.5,
+        "προυπολογισμ*": 2.5, "χρεος": 2.2, "ανεργι*": 2.5, "εξαγωγ*": 2, "τουρισμ*": 1.8
+      }
+    }
+  ],
+
+  "feeds": [
+    {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "quality": 0.9, "hint": "world", "lang": "en"},
+    {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "quality": 0.9, "hint": "science", "lang": "en"},
+    {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "quality": 0.9, "hint": "ai", "lang": "en"},
+    {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "quality": 0.9, "hint": "economy", "lang": "en"},
+    {"source": "BBC News", "url": "https://feeds.bbci.co.uk/news/health/rss.xml", "quality": 0.9, "hint": "science", "lang": "en"},
+
+    {"source": "The Guardian", "url": "https://www.theguardian.com/world/rss", "quality": 0.88, "hint": "world", "lang": "en"},
+    {"source": "The Guardian", "url": "https://www.theguardian.com/science/rss", "quality": 0.88, "hint": "science", "lang": "en"},
+    {"source": "The Guardian", "url": "https://www.theguardian.com/science/genetics/rss", "quality": 0.88, "hint": "genomics", "lang": "en"},
+    {"source": "The Guardian", "url": "https://www.theguardian.com/technology/artificialintelligenceai/rss", "quality": 0.88, "hint": "ai", "lang": "en"},
+    {"source": "The Guardian", "url": "https://www.theguardian.com/business/economics/rss", "quality": 0.88, "hint": "economy", "lang": "en"},
+    {"source": "The Guardian", "url": "https://www.theguardian.com/world/greece/rss", "quality": 0.88, "hint": "greece", "lang": "en"},
+
+    {"source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/plants_animals/genetics.xml", "quality": 0.8, "hint": "genomics", "lang": "en"},
+    {"source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/plants_animals/molecular_biology.xml", "quality": 0.8, "hint": "genomics", "lang": "en"},
+    {"source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/health_medicine.xml", "quality": 0.8, "hint": "science", "lang": "en"},
+    {"source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml", "quality": 0.8, "hint": "ai", "lang": "en"},
+    {"source": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/top/science.xml", "quality": 0.8, "hint": "science", "lang": "en"},
+
+    {"source": "Nature", "url": "https://www.nature.com/nature.rss", "quality": 1.0, "hint": "science", "lang": "en"},
+    {"source": "Nature Genetics", "url": "https://www.nature.com/ng.rss", "quality": 1.0, "hint": "genomics", "lang": "en"},
+    {"source": "Nature Biotechnology", "url": "https://www.nature.com/nbt.rss", "quality": 1.0, "hint": "genomics", "lang": "en"},
+    {"source": "Nature Reviews Genetics", "url": "https://www.nature.com/nrg.rss", "quality": 1.0, "hint": "genomics", "lang": "en"},
+    {"source": "Science", "url": "https://www.science.org/rss/news_current.xml", "quality": 1.0, "hint": "science", "lang": "en"},
+    {"source": "STAT", "url": "https://www.statnews.com/feed/", "quality": 0.88, "hint": "science", "lang": "en"},
+    {"source": "Quanta Magazine", "url": "https://www.quantamagazine.org/feed/", "quality": 0.9, "hint": "science", "lang": "en"},
+    {"source": "MIT Technology Review", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed", "quality": 0.9, "hint": "ai", "lang": "en"},
+
+    {"source": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml", "quality": 0.92, "hint": "economy", "lang": "en"},
+    {"source": "The Economist", "url": "https://www.economist.com/international/rss.xml", "quality": 0.92, "hint": "world", "lang": "en"},
+    {"source": "Foreign Policy", "url": "https://foreignpolicy.com/feed/", "quality": 0.88, "hint": "world", "lang": "en"},
+    {"source": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "quality": 0.78, "hint": "world", "lang": "en"},
+
+    {"source": "ΕΡΤ News", "url": "https://www.ertnews.gr/feed/", "quality": 0.8, "hint": "greece", "lang": "el"},
+    {"source": "Ναυτεμπορική", "url": "https://www.naftemporiki.gr/feed/", "quality": 0.8, "hint": "economy", "lang": "el"},
+    {"source": "in.gr", "url": "https://www.in.gr/feed/", "quality": 0.65, "hint": "greece", "lang": "el"},
+    {"source": "ΤΟ ΒΗΜΑ", "url": "https://www.tovima.gr/feed/", "quality": 0.75, "hint": "greece", "lang": "el"},
+    {"source": "Πρώτο Θέμα", "url": "https://www.protothema.gr/rss/", "quality": 0.6, "hint": "greece", "lang": "el"},
+    {"source": "Greek Reporter", "url": "https://greekreporter.com/feed/", "quality": 0.62, "hint": "greece", "lang": "en"},
+
+    {"source": "Google News", "google": "site:kathimerini.gr", "glang": "el", "quality": 0.85, "hint": "greece", "lang": "el"},
+    {"source": "Google News", "google": "site:ekathimerini.com", "glang": "en", "quality": 0.85, "hint": "greece", "lang": "en"},
+    {"source": "Google News", "google": "Άνδρος", "glang": "el", "quality": 0.7, "hint": "andros", "lang": "el"},
+    {"source": "Google News", "google": "Andros island Greece", "glang": "en", "quality": 0.7, "hint": "andros", "lang": "en"},
+    {"source": "Google News", "google": "ακίνητα νομοσχέδιο OR Κτηματολόγιο OR ΕΝΦΙΑ OR αυθαίρετα", "glang": "el", "quality": 0.7, "hint": "andros", "lang": "el"},
+    {"source": "Google News", "google": "Κυκλάδες ακίνητα OR δόμηση OR εκτός σχεδίου", "glang": "el", "quality": 0.7, "hint": "andros", "lang": "el"},
+    {"source": "Google News", "google": "Greece real estate OR \"golden visa\" OR property market", "glang": "en", "quality": 0.7, "hint": "andros", "lang": "en"}
+  ],
+
+  "min_relevance": 38,
+  "source_alias": {
+    "kathimerini": "Καθημερινή", "kathimerini.gr": "Καθημερινή", "Kathimerini": "Καθημερινή",
+    "ekathimerini.com": "eKathimerini", "eKathimerini.com": "eKathimerini",
+    "ertnews.gr": "ΕΡΤ News", "ΕΡΤ": "ΕΡΤ News", "naftemporiki.gr": "Ναυτεμπορική", "GreekReporter.com": "Greek Reporter",
+    "in.gr": "in.gr", "tovima.gr": "ΤΟ ΒΗΜΑ", "protothema.gr": "Πρώτο Θέμα"
+  },
+  "source_quality": {
+    "eKathimerini": 0.88, "ΕΡΤ News": 0.8, "Greek Reporter": 0.62, "Εν Άνδρω": 0.75,
+    "Καθημερινή": 0.88, "kathimerini.gr": 0.88, "Kathimerini": 0.88, "eKathimerini.com": 0.88, "ekathimerini.com": 0.88,
+    "Reuters": 0.92, "Financial Times": 0.92, "Bloomberg": 0.9, "Politico Europe": 0.85,
+    "Ναυτεμπορική": 0.8, "naftemporiki.gr": 0.8, "ΕΡΤ": 0.8, "ertnews.gr": 0.8, "newmoney.gr": 0.7, "capital.gr": 0.75,
+    "Greek City Times": 0.55, "Keep Talking Greece": 0.55
+  }
+}

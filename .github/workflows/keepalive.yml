@@ -1,0 +1,22 @@
+# GitHub pauses scheduled workflows in repositories with no activity for 60 days.
+# This adds a tiny empty commit once a month so the news keeps updating forever.
+name: Keep alive
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "kosmos-bot"
+          git config user.email "kosmos-bot@users.noreply.github.com"
+          git commit --allow-empty -m "Keep scheduled updates running"
+          git push
