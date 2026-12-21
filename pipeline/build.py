@@ -146,14 +146,27 @@ def child_text(el, *names):
 
 
 def find_image(el, desc_html):
+    """Pick the largest image the feed offers (feeds often list a tiny thumbnail first)."""
+    found = []  # (width, url)
     for c in el.iter():
         n = local(c.tag)
-        if n in ("thumbnail", "content") and c.get("url"):
-            if n == "content" and c.get("medium") not in (None, "image") and not re.search(r"\.(jpe?g|png|webp)", c.get("url", ""), re.I):
+        url = c.get("url")
+        if not url:
+            continue
+        if n in ("thumbnail", "content"):
+            if n == "content" and c.get("medium") not in (None, "image") and not re.search(r"\.(jpe?g|png|webp)", url, re.I):
                 continue
-            return c.get("url")
-        if n == "enclosure" and (c.get("type") or "").startswith("image") and c.get("url"):
-            return c.get("url")
+        elif not (n == "enclosure" and (c.get("type") or "").startswith("image")):
+            continue
+        try:
+            width = int(c.get("width") or 0)
+        except ValueError:
+            width = 0
+        found.append((width, url))
+    if found:
+        url = max(found, key=lambda f: f[0])[1]
+        # BBC's image server can return any width: ask for a sharp one instead of the 240px thumbnail
+        return re.sub(r"(ichef\.bbci\.co\.uk/ace/(?:standard|ws)/)\d+/", r"\g<1>800/", url)
     m = re.search(r'<img[^>]+src="([^"]+)"', desc_html or "")
     if m:
         return html.unescape(m.group(1))
